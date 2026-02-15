@@ -1,20 +1,70 @@
 import tkinter as tk 
 uname = "Joe"
-pwd = "123456789"
+pwd = "Raa15***"
+def valid_email(email):
+    # email= "Joe.Ch@gmail.com"     ["Joe.Ch", "gmail.com"]
+    domain= email.split("@")[-1]
+    if email[0].isalpha() or email[0].isdigit():
+
+        if "." in domain and domain.endswith(".com"):
+            return True
+        else:
+            return False
+        
+    else:
+        return False
+        
+def valid_password(password):
+    for char in password :
+        if char.isupper():
+            upper = True
+        elif char.islower():
+            lower= True
+        elif char.isdigit():
+            digit = True
+        else:
+            symbol =True
+    
+    if len(password) > 8 and upper and lower and digit and symbol:
+        return True
+    else:
+        return False
+
+
 def submit():
     u = username.get()
     p = password.get()
-    if uname == u and pwd == p:
-        message = "Login succesful"
-    else :
-        message= "Login failed"
     window.destroy()
-    new_window = tk.Tk()
+    new_window=tk.Tk()
     new_window.geometry("400x300")
-    new_window.title("Profile")
+    # if uname == u and pwd == p:
+    if valid_email(u) and valid_password(p) :
+        # message = "Login succesful"
+        title= tk.Label(new_window,text="Personal Details",fg="black",font = ("Ariel",16,"bold"))
+        title.grid(row = 0, columnspan=3,pady=10)
 
-    title = tk.Label(new_window,text=message,fg="black", font=("Ariel",17, "bold"))
-    title.place(relx= 0.5,rely= 0.5, anchor="center")
+        name= tk.Label(new_window,text="Name : Alex",fg="black",font=("Ariel",12))
+        name.grid(row=1,columnspan=2,pady=10,padx=10,sticky="w")
+
+        age = tk.Label(new_window,text= "Age: 13", fg= "black",font=("Ariel",12))
+        age.grid(row=2,columnspan=2,pady=10,padx=10,sticky="w")
+
+        gender = tk.Label(new_window,text= "Gender", fg= "black",font=("Ariel",12))
+        gender.grid(row=1,columnspan=3,pady=10,padx=10,sticky="w")
+
+        male = tk.Radiobutton(new_window,text = "Male",value= "Male",font=("Ariel",12))
+        male.grid(row=2,column=3,sticky="w")
+
+        female = tk.Radiobutton(new_window,text = "Female",value= "Female",font=("Ariel",12))
+        female.grid(row=3,column=3,sticky="w")
+
+        country =tk.Label(new_window,text= "Country : Indonesia",fg= "black",font=("Ariel",12))
+        country.grid(row = 3, columnspan=2,pady=10,padx= 10, sticky="w")
+
+    else :
+        title= tk.Label(new_window,text="Login Failed",fg="black",font=("Ariel",17,"bold"))
+        title.place(relx=0.5,rely=0.5,anchor="center")
+
 
 window = tk.Tk()
 window.geometry("400x300")
